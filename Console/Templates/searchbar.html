@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h4 align="center">Search Results</h4>
+<nav class="navbar navbar-expand-lg bg-white border-bottom border-2 border-primary">
+    <div class="container-fluid px-4">
+        <span class="navbar-brand fw-bold text-primary">LMS - COURSES LIST</span>
+        <div class="collapse navbar-collapse justify-content-end">
+            <ul class="navbar-nav">
+                <li class="nav-item"><span class="nav-link text-dark"><a href="{% url 'newsList' %}" class="text-decoration-none">DASHBOARD</a></span></li>
+                <li class="nav-item"><span class="nav-link fw-bold text-primary">NEWS</span></li>
+                <li class="nav-item"><span class="nav-link text-dark">CATEGORIES</span></li>
+                <li class="nav-item"><span class="nav-link text-dark">AUTHORS</span></li>
+                <li class="nav-item"><span class="nav-link text-dark">REPORTS</span></li>
+                <li class="nav-item"><span class="nav-link text-dark">ADMIN</span></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container" style="margin-left:-5px;">
+    <div class="row gx-0">
+        <!-- SIDEBAR -->
+        <div class="col-md-2 p-0 border-end border-primary">
+            <div class="list-group list-group-flush">
+                <div class="list-group-item bg-light ">MAIN MENU</div>
+                <div class="list-group-item text-dark"><a href="{% url 'newsList' %}" class="text-decoration-none">Dashboard</a></div>
+                <div class="list-group-item text-primary fw-bold bg-light">News</div>
+                <div class="list-group-item text-dark">Categories</div>
+                <div class="list-group-item text-dark">Authors</div>
+                <div class="list-group-item text-dark">Reports</div>
+                <div class="list-group-item text-dark">Settings</div>
+            </div>
+        </div>
+    <div class="col-md-10">
+        <h2 class="border-bottom pb-2 mb-4 text-primary border-primary ms-2">NEWS</h2>
+    <div class="row justify-content-center m-4">
+        {% if news %}
+            {% for n1 in news %}
+               <div class="card m-2 " style="width:300px;height:500px;">
+                   <img src="{{ n1.Gallery_Images.url }}" class="card-img-top" alt="">
+                   <div class="card-body">
+                       <h5 class="card-title">{{ n1.News_Title }}</h5>
+                       <h4 class="card-text">{{ n1.Image_caption }}</h4>
+                       <p class="card-text">{{ n1.News_Short_Summary }}</p>
+                       <p class="card-text mt-1">{{ n1.Publish_Date }}</p>
+<!--                       <a href="{% url 'News_Details' n1.pk %}" class="btn btn-primary">More Info</a>-->
+                   </div>
+               </div>
+        {% endfor %}
+            {% else %}
+            <p>....sorry.There is no news...</p>
+    {% endif %}
+    </div>
+    </div>
+{% endblock %}
